@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { getConfig, saveConfig, getConfigStatus } from '../config.js';
+import { fetchAircraft } from '../services/aircraft.js';
 
 export const apiRouter = Router();
 export const sourceStatus = {};
@@ -19,4 +20,13 @@ apiRouter.post('/config', (req, res) => {
   }
   saveConfig(keys);
   res.json({ saved: true });
+});
+
+apiRouter.get('/aircraft', async (req, res) => {
+  try {
+    const data = await fetchAircraft();
+    res.json({ count: data.length, aircraft: data });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
