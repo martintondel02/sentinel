@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { createServer } from 'http';
 import { apiRouter } from './routes/api.js';
+import { setupWebSocket } from './websocket.js';
 
 export function createApp() {
   const app = express();
@@ -14,6 +15,7 @@ export function createApp() {
 if (process.env.NODE_ENV !== 'test') {
   const app = createApp();
   const server = createServer(app);
+  setupWebSocket(server);
   const PORT = process.env.PORT || 3001;
   server.listen(PORT, () => console.log(`SENTINEL backend running on :${PORT}`));
 }
