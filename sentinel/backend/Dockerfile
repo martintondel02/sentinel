@@ -4,6 +4,6 @@ COPY package.json package-lock.json* ./
 RUN npm ci --omit=dev
 COPY src/ ./src/
 COPY data/ ./data/
-RUN echo '{}' > ./config.json
+RUN mkdir -p /app/config
 EXPOSE 3001
 CMD ["node", "src/server.js"]

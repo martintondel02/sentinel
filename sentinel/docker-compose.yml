@@ -2,7 +2,7 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "8080:80"
+      - "4009:80"
     depends_on:
       - backend
     restart: unless-stopped
@@ -12,5 +12,8 @@ services:
     ports:
       - "3001:3001"
     volumes:
-      - ./backend/config.json:/app/config.json
+      - sentinel-config:/app/config
     restart: unless-stopped
+
+volumes:
+  sentinel-config:

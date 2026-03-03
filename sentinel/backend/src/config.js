@@ -1,6 +1,10 @@
-import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
+import { dirname } from 'path';
 
-const DEFAULT_PATH = new URL('../../config.json', import.meta.url).pathname;
+// Use /app/config/config.json in Docker (volume), fallback to local config.json
+const DEFAULT_PATH = existsSync('/app/config')
+  ? '/app/config/config.json'
+  : new URL('../../config.json', import.meta.url).pathname;
 
 export function getConfig(path = DEFAULT_PATH) {
   if (!existsSync(path)) return {};
@@ -12,6 +16,8 @@ export function getConfig(path = DEFAULT_PATH) {
 }
 
 export function saveConfig(updates, path = DEFAULT_PATH) {
+  const dir = dirname(path);
+  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
   const current = getConfig(path);
   const merged = { ...current, ...updates };
   writeFileSync(path, JSON.stringify(merged, null, 2));

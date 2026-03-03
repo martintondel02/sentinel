@@ -32,9 +32,9 @@ let wsConnection = null;
 
 export async function startAisStream() {
   const config = getConfig();
-  const apiKey = config.AISSTREAM_API_KEY;
+  const apiKey = config.aisstream;
   if (!apiKey) {
-    console.warn('[vessels] No AISSTREAM_API_KEY configured, skipping AIS stream');
+    console.warn('[vessels] No aisstream key configured, skipping AIS stream');
     return;
   }
 
