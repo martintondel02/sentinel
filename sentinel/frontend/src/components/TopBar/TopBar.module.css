@@ -1,0 +1,43 @@
+.topbar {
+  display: flex; align-items: center;
+  height: 48px; padding: 0 20px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-cyan-bright);
+  flex-shrink: 0;
+  gap: 16px;
+}
+.left { display: flex; align-items: center; gap: 12px; }
+.center { flex: 1; display: flex; justify-content: center; align-items: center; }
+.right { display: flex; align-items: center; gap: 12px; }
+
+.logo {
+  font-family: var(--font-header);
+  font-size: 18px; font-weight: 900;
+  color: var(--accent-cyan);
+  text-shadow: var(--glow-cyan);
+  letter-spacing: 4px;
+}
+.subtitle {
+  font-family: var(--font-header);
+  font-size: 10px; color: var(--text-secondary);
+  letter-spacing: 3px;
+}
+.clock {
+  font-family: var(--font-data);
+  font-size: 13px; color: var(--accent-cyan);
+  letter-spacing: 2px;
+}
+.sources { display: flex; align-items: center; gap: 4px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.dotActive { background: var(--accent-naval); box-shadow: var(--glow-naval); }
+.dotInactive { background: var(--text-dim); }
+.sourceCount { font-size: 10px; color: var(--text-secondary); margin-left: 6px; letter-spacing: 1px; }
+
+.settingsBtn {
+  background: none; border: 1px solid var(--border-cyan);
+  color: var(--accent-cyan); cursor: pointer;
+  width: 28px; height: 28px; border-radius: 4px;
+  font-size: 14px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.settingsBtn:hover { background: var(--border-cyan); box-shadow: var(--glow-cyan); }
